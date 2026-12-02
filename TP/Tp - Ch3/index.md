@@ -1,4 +1,4 @@
-# TP3 : Créations de services Restful et GraphQL, interrogation depuis un deuxième microservice Quarkus
+# TP3 : Création de services Restful et GraphQL, interrogation depuis un deuxième microservice Quarkus
 
 Le but de ce TP est de mettre en pratique la communication entre microservices avec Quarkus.
 
