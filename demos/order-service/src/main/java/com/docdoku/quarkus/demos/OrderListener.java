@@ -18,4 +18,8 @@ public class OrderListener {
         Log.error("Cancelling order " + err.id());
     }
 
+    @Incoming("orders-ok-in")
+    public void onOrderOk(Order o) {
+        Log.info("Validating order " + o.Id() + " OK ");
+    }
 }

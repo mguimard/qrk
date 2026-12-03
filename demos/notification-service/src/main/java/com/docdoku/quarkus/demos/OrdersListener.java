@@ -21,8 +21,11 @@ public class OrdersListener {
 
     @Incoming("orders-errors-in")
     public void onError(OrderError err) {
-
         Log.error("Déso alice commande " + err.id() + " : " + err.reason());
     }
 
+    @Incoming("orders-ok-in")
+    public void onOK(Order o) {
+        Log.info("Bonjour alice commande " + o.Id() + " prête");
+    }
 }

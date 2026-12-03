@@ -6,6 +6,7 @@ import com.docdoku.quarkus.demos.model.Book;
 import com.docdoku.quarkus.demos.model.Book_;
 import com.docdoku.quarkus.demos.repository.BookRepository;
 
+import io.quarkus.logging.Log;
 import jakarta.data.Order;
 import jakarta.data.Sort;
 import jakarta.data.page.Page;
@@ -77,6 +78,7 @@ public class BookResource {
 
         if (b != null) {
             repository.delete(b);
+            Log.info("deleted");
             return Response.accepted().build();
         }
 
