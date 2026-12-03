@@ -14,6 +14,10 @@ public class OrderResource {
 
     @GET
     public List<MyOrderV2> getOrders() {
+
+        // Response.ok().header("X-Total-Count", 123456789).header("X-per-page",
+        // 10).build();
+
         return repo.findAll().toList();
 
         // return MyOrderV2.listAll();
