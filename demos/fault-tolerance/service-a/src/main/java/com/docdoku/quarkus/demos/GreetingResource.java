@@ -76,6 +76,7 @@ public class GreetingResource {
     }
 
     @CircuitBreaker(requestVolumeThreshold = 10, failureRatio = 0.5)
+    @Retry(maxRetries = -1, abortOn = { CircuitBreakerOpenException.class })
     public String call() {
         Log.info("Trying ....");
         return client.hello();
