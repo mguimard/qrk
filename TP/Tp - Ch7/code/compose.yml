@@ -1,0 +1,24 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    ports:
+      - 9090:9090
+    volumes:
+      - ./prometheus:/etc/prometheus
+    networks:
+      - net
+
+  hello-service:
+    image: tp/hello-service:jvm
+    depends_on:
+      - prometheus
+    ports:
+      - "8080:8080"
+    networks:
+      - net
+
+networks:
+  net:
