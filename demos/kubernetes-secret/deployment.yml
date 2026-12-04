@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-quarkus-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-quarkus-app
+  template:
+    metadata:
+      labels:
+        app: my-quarkus-app
+    spec:
+      volumes:
+        - name: secret-volume
+          secret:
+            secretName: my-secret-file
+
+      containers:
+        - name: app
+          image: docdoku-demo/kubernetes-secret:1.0.0
+          volumeMounts:
+            - name: secret-volume
+              mountPath: /etc/my-app
+              readOnly: true
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret-var
+                  key: DB_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-quarkus-service
+spec:
+  type: NodePort
+  selector:
+    app: my-quarkus-app
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8080
+      targetPort: 8080
+      nodePort: 30080
