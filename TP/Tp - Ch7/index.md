@@ -351,6 +351,12 @@ Lancer l'application et prometheus dans minikube
 kubectl apply -f complete-stack.yml
 ```
 
+Pour tout détruire
+
+```bash
+kubectl delete -f complete-stack.yml
+```
+
 Récupérer l'ip de minikube et le port des services de l'application et de prometheus :
 
 ```bash
