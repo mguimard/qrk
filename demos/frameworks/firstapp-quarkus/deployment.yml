@@ -1,0 +1,61 @@
+# Namespace applications
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: my-demos
+
+---
+# Déploiement
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: my-demos
+  name: my-firstapp
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: my-firstapp
+  template:
+    metadata:
+      labels:
+        app: my-firstapp
+    spec:
+      containers:
+        - name: my-firstapp-container
+          image: demo/hello-quarkus:1.0.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: MY_APP_MESSAGE
+              value: hello from env
+          readinessProbe:
+            httpGet:
+              path: /q/health/ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /q/health/live
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15
+---
+# Service pour exposer le port de l'application
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: my-demos
+  name: my-demo-service
+  labels:
+    app: quarkus-app
+spec:
+  selector:
+    app: my-firstapp
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+  type: NodePort
