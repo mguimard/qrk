@@ -1,0 +1,116 @@
+# Namespace applications
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tp8
+
+---
+# Déploiement pour notre application order service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: tp8
+  name: order-service-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: tp8/order-service:1.0.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PRODUCT_SERVICE_URL
+              value: "http://product-service:8080"
+          readinessProbe:
+            httpGet:
+              path: /q/health/ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /q/health/live
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
+---
+# Déploiement pour notre application product service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: tp8
+  name: product-service-deployment
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: product-service
+  template:
+    metadata:
+      labels:
+        app: product-service
+    spec:
+      containers:
+        - name: product-service
+          image: tp8/product-service:1.0.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /q/health/ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /q/health/live
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
+---
+# Service pour exposer le port de l'application order service
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: tp8
+  name: order-service
+  labels:
+    app: order-service
+spec:
+  selector:
+    app: order-service
+  ports:
+    - name: http
+      port: 8080 # port du service sur son VIP
+      targetPort: 8080 # port cible dans le conteneur
+  type: NodePort
+
+---
+# Service pour exposer le port de l'application product service
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: tp8
+  name: product-service
+  labels:
+    app: product-service
+spec:
+  selector:
+    app: product-service
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+  type: NodePort

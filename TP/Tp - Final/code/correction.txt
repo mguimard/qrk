@@ -1,0 +1,19 @@
+./mvnw clean package \
+         -Dquarkus.container-image.build=true \
+         -Dquarkus.container-image.group=tp8 \
+         -Dquarkus.container-image.name=order-service \
+         -Dquarkus.container-image.tag=1.0.0
+
+minikube image load tp8/order-service:1.0.0   
+
+./mvnw clean package \
+         -Dquarkus.container-image.build=true \
+         -Dquarkus.container-image.group=tp8 \
+         -Dquarkus.container-image.name=product-service \
+         -Dquarkus.container-image.tag=1.0.0
+
+minikube image load tp8/product-service:1.0.0   
+
+kubectl delete -f deployment.yml
+kubectl apply -f deployment.yml
+
