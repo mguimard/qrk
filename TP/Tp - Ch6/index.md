@@ -60,6 +60,12 @@ kafka.bootstrap.servers=${KAFKA_BOOTSTRAP_SERVERS}
 
 ## Construire l'application en mode JVM
 
+Ajouter dans les deux projets l'extension container-image-docker
+
+```bash
+./mvnw quarkus:add-extension -Dextensions="container-image-docker"
+```
+
 Dans les deux projets, construire les images JVM :
 
 Pour `order-service` :

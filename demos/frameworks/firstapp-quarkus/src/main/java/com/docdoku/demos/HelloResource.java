@@ -2,7 +2,9 @@ package com.docdoku.demos;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
-import io.quarkus.arc.profile.IfBuildProfile;
+import com.docdoku.demos.ServiceProducer.MyService;
+
+import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
@@ -28,11 +30,13 @@ public class HelloResource {
         return "Hello " + name;
     }
 
-    @IfBuildProfile("dev")
+    @Inject
+    MyService myService;
+
     @GET
     @Path("/dev")
     @Produces(MediaType.TEXT_PLAIN)
     public String helloForDev() {
-        return "Hello from Quarkus!!!";
+        return "Hello from profile " + myService.doWork();
     }
 }
